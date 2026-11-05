@@ -4,6 +4,67 @@ Tudo o que você precisa no dia da apresentação, sem consultar mais nada.
 
 ---
 
+## ⏱ Roteiro de 15 minutos (slides + demonstração)
+
+O limite é **15 minutos no total**. O roteiro soma cerca de 13min20s; a folga
+é para trocas de apresentador e imprevistos. A fala de cada slide está nas
+**anotações do PowerPoint**. Os slides de referências ficam depois do
+"Obrigado" e não são apresentados.
+
+| Bloco | Slides | Conteúdo | Tempo |
+|---|---|---|---|
+| 1 | 1 a 5 | Capa, contexto, problema, proposta, como foi feito | 2min50 |
+| 2 | 6 a 11 | Como funciona, entrada e saída, peças, ligação, rede e Wi-Fi | 3min15 |
+| 3 | 12 a 15 | Painel, histórico, testes, código aberto | 1min35 |
+| Demonstração | 16 | VS Code e site ao vivo | 4min00 |
+| 3 | 17 a 19 | O que resolve e o que falta, conclusão, obrigado | 1min40 |
+
+**Se o tempo apertar:** corte primeiro o slide 9 (ligação) e encurte a
+demonstração, pulando o item do alerta.
+
+### Demonstração (4 minutos)
+
+1. **VS Code:** mostre as pastas e o terminal com `npm start`. Lembre que o
+   código é aberto (público no GitHub, licença MIT).
+2. **Painel:** clique em "Simular entrada" e "Simular saída".
+3. **Alerta:** rode o comando da seção "Mostrando o alerta de capacidade".
+4. **Histórico:** filtre por baia e exporte o CSV.
+5. **Sem internet:** se der tempo, desligue o Wi-Fi do computador e simule
+   mais uma entrada. O sistema continua funcionando em `localhost`.
+
+Se a demonstração falhar, volte aos slides 12 e 13, que mostram as telas reais.
+
+---
+
+## 📶 O que precisa de rede
+
+| Situação | Precisa de quê |
+|---|---|
+| Sensores → Arduino → computador | Nada: fio e cabo USB |
+| Gravar e ver tudo no computador do sistema | Nada: nem Wi-Fi nem internet |
+| Abrir o painel no celular, tablet ou outro PC | Wi-Fi ou cabo de rede, na mesma rede do computador do sistema. Não precisa ter internet |
+| Primeira instalação (`npm install`, baixar o projeto) | Internet, só uma vez |
+| Suíno 3D, animações e fontes do site | Internet, opcional. Sem ela, o site usa foto e fontes do sistema |
+
+**Limite importante:** o Arduino só conecta no computador do sistema, abrindo o
+site por `localhost:3000`. Pelo IP da rede, o painel abre, mas o botão
+"Conectar Arduino" fica desativado, porque o navegador só libera a porta USB
+em `localhost` ou HTTPS.
+
+### Mostrar no celular (opcional)
+
+1. Deixe o computador e o celular na mesma rede Wi-Fi.
+2. No computador, abra um terminal, rode `ipconfig` e anote o "Endereço IPv4"
+   do adaptador **Wi-Fi** (ignore o de VPN, como o Radmin).
+3. No celular, abra `http://ENDEREÇO-IPV4:3000`.
+4. Se não abrir, é o Firewall do Windows: permita o Node.js em redes privadas.
+
+Teste isso **antes do dia**, com o celular de verdade. Em rede da escola, o
+Wi-Fi pode bloquear a comunicação entre aparelhos; um roteador de celular
+resolve.
+
+---
+
 ## Antes do dia (uma vez)
 
 1. Na pasta `backend`, rode `npm install` (se ainda não rodou) e depois
