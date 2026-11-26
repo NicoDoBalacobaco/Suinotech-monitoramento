@@ -55,6 +55,13 @@ pequeno espaço entre eles. Dois suínos colados — o segundo cobrindo o
 sensor externo antes de o primeiro liberar o interno — ou lado a lado geram
 a mesma sequência de um animal que recua e podem ser contados como um só.
 
+> **Sensores ainda não chegaram?** Use o sketch de teste
+> `teste_3_botoes/teste_3_botoes.ino`: Botão 1 (D2) = entrada, Botão 2 (D3) =
+> saída, Botão 3 (D4) = troca a baia (A→B→C→D). Ele envia as mesmas linhas
+> JSON do firmware definitivo, então serve para testar o site de ponta a
+> ponta. O passo a passo ilustrado está em
+> `teste_3_botoes/Guia de montagem - teste com 3 botoes.pdf`.
+
 > **Sem o hardware?** Há uma simulação pronta no Wokwi, com o mesmo circuito
 > e o mesmo firmware: veja `simulacao-wokwi/README.md`.
 

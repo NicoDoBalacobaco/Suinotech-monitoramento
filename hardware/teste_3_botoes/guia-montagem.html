@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guia de montagem — teste com 3 botões</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root {
+    --tinta: #1d2125; --suave: #5b636b; --linha: #d6dade; --fundo-caixa: #f4f6f8;
+    --marca: #b8325a; --ok: #1f7a46; --aviso: #a15c00; --perigo: #b42318;
+    --gnd: #222; --d2: #1f9d55; --d3: #2563eb; --d4: #d4a106; --d11: #7c3aed; --d12: #ea7a12; --d13: #8a8f96;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--tinta); font-size: 10.5pt; line-height: 1.5; margin: 0; background: #fff; }
+  h1 { font-size: 20pt; margin: 0 0 6pt; color: var(--marca); line-height: 1.2; }
+  h2 { font-size: 13pt; margin: 14pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5px solid var(--linha); }
+  h3 { font-size: 11pt; margin: 10pt 0 4pt; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.5pt; background: #eef0f3; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, monospace; font-size: 9pt; background: #1d2125; color: #e8eaed; padding: 8pt 10pt; border-radius: 6px; white-space: pre-wrap; margin: 4pt 0 8pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.5pt; }
+  th, td { border: 1px solid var(--linha); padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--fundo-caixa); }
+  .pagina { break-before: page; }
+  .nao-quebrar { break-inside: avoid; }
+  figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
+  figcaption { font-size: 9pt; color: var(--suave); margin-top: 3pt; }
+  svg { max-width: 100%; height: auto; }
+  .caixa { border-radius: 6px; padding: 7pt 10pt; margin: 6pt 0 10pt; break-inside: avoid; border-left: 4px solid; background: var(--fundo-caixa); }
+  .caixa b.rotulo { display: block; font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2pt; }
+  .dica { border-color: var(--ok); } .dica b.rotulo { color: var(--ok); }
+  .atencao { border-color: var(--aviso); background: #fff7eb; } .atencao b.rotulo { color: var(--aviso); }
+  .perigo { border-color: var(--perigo); background: #fdf0ef; } .perigo b.rotulo { color: var(--perigo); }
+  .porque { border-color: var(--d3); } .porque b.rotulo { color: var(--d3); }
+  .passo { display: grid; grid-template-columns: 22pt 1fr; gap: 6pt; margin: 0 0 5pt; }
+  .passo .chk { width: 13pt; height: 13pt; border: 1.5px solid var(--tinta); border-radius: 2px; margin-top: 2pt; }
+  .fio { display: inline-block; width: 22pt; height: 6pt; border-radius: 3px; vertical-align: middle; margin-right: 4pt; border: 1px solid rgba(0,0,0,.25); }
+  .capa { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .capa .topo { font-size: 10pt; color: var(--suave); }
+  .capa h1 { font-size: 28pt; margin-top: 50mm; }
+  .capa .sub { font-size: 14pt; color: var(--suave); margin-bottom: 14pt; }
+  .capa .ficha { font-size: 10pt; line-height: 1.7; }
+  .sumario ol { list-style: none; padding: 0; counter-reset: s; }
+  .sumario li { display: flex; border-bottom: 1px dotted var(--linha); padding: 3pt 0; }
+  .sumario li span:first-child { width: 22pt; color: var(--marca); font-weight: 600; }
+  .etapa { display: inline-block; background: var(--marca); color: #fff; font-weight: 700; border-radius: 4px; padding: 0 6pt; margin-right: 4pt; font-size: 10pt; }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+  .pequeno { font-size: 9pt; color: var(--suave); }
+  svg text.halo { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+
+<!-- ═════════ CAPA ═════════ -->
+<section class="capa">
+  <div class="topo">Etec Professor Edson Galvão · Técnico em Desenvolvimento de Sistemas · 2026</div>
+  <div>
+    <h1>Guia de montagem do Arduino — teste com 3 botões</h1>
+    <div class="sub">SuinoTech · Sistema de monitoramento de suínos<br>Como montar, gravar e testar o protótipo antes de os sensores chegarem</div>
+    <p style="max-width:140mm">Este guia parte do zero: explica cada peça, mostra em qual furo da protoboard cada perna entra, como gravar o programa no Arduino e como ver as entradas e saídas aparecendo no site — tanto rodando no seu computador quanto pelo link do Render.</p>
+  </div>
+  <div class="ficha">
+    <b>Alunos:</b> Giovana Tobias Ribeiro · Marcos Vinicius Demétrio · Nicollas José Rochel<br>
+    <b>Orientação:</b> Prof.ª Carolina Haubt Salvador · <b>Coorientação:</b> Prof.ª Sônia Maria Cardoso<br>
+    Itapetininga – SP, 2026<br>
+    <span class="pequeno">Programa usado neste guia: <code>hardware/teste_3_botoes/teste_3_botoes.ino</code></span>
+  </div>
+</section>
+
+<!-- ═════════ SUMÁRIO ═════════ -->
+<section class="pagina sumario">
+  <h1>Sumário</h1>
+  <ol>
+    <li><span>1</span><span>O que vamos fazer (e por que com botões)</span></li>
+    <li><span>2</span><span>Materiais</span></li>
+    <li><span>3</span><span>Cuidados antes de começar</span></li>
+    <li><span>4</span><span>Conhecendo as peças: protoboard, botão, LED, resistor, buzzer e Arduino</span></li>
+    <li><span>5</span><span>O circuito completo (esquema e tabela fio a fio)</span></li>
+    <li><span>6</span><span>Montagem passo a passo (etapas 1 a 8)</span></li>
+    <li><span>7</span><span>Instalando a Arduino IDE e gravando o programa</span></li>
+    <li><span>8</span><span>Primeiro teste: Monitor Serial</span></li>
+    <li><span>9</span><span>Vendo as entradas e saídas no site (local e Render)</span></li>
+    <li><span>10</span><span>Roteiro de testes com tabela para anotar</span></li>
+    <li><span>11</span><span>Solução de problemas</span></li>
+    <li><span>12</span><span>Quando os sensores chegarem</span></li>
+    <li><span>A</span><span>Apêndice — resumo para imprimir e deixar na bancada</span></li>
+  </ol>
+
+  <h2>Legenda de cores dos fios usada nas figuras</h2>
+  <p>A cor do jumper <b>não muda nada na eletricidade</b> — é só para você não se perder. Se puder, use as mesmas cores das figuras.</p>
+  <table>
+    <tr><th>Cor</th><th>Liga</th><th>Para quê</th></tr>
+    <tr><td><span class="fio" style="background:var(--gnd)"></span>preto</td><td>GND (terra / negativo)</td><td>Fecha o circuito de todas as peças</td></tr>
+    <tr><td><span class="fio" style="background:var(--d2)"></span>verde</td><td>pino D2</td><td>Botão 1 — ENTRADA</td></tr>
+    <tr><td><span class="fio" style="background:var(--d3)"></span>azul</td><td>pino D3</td><td>Botão 2 — SAÍDA</td></tr>
+    <tr><td><span class="fio" style="background:var(--d4)"></span>amarelo</td><td>pino D4</td><td>Botão 3 — TROCA DE BAIA</td></tr>
+    <tr><td><span class="fio" style="background:var(--d12)"></span>laranja</td><td>pino D12</td><td>LED verde (acende na entrada)</td></tr>
+    <tr><td><span class="fio" style="background:var(--d13)"></span>cinza</td><td>pino D13</td><td>LED vermelho (acende na saída)</td></tr>
+    <tr><td><span class="fio" style="background:var(--d11)"></span>roxo</td><td>pino D11</td><td>Buzzer (apita)</td></tr>
+  </table>
+  <div class="caixa dica"><b class="rotulo">Como usar este guia</b>
+  Cada passo tem um quadradinho ☐. Imprima, faça um passo de cada vez e marque. Não pule a parte 4 (conhecendo as peças): quase todo erro de montagem vem de não saber quais furos da protoboard estão ligados entre si.</div>
+</section>
+
+<!-- ═════════ 1. VISÃO GERAL ═════════ -->
+<section class="pagina">
+  <h1>1. O que vamos fazer</h1>
+  <p>No projeto final, cada porteira terá <b>dois sensores infravermelhos</b>, e o Arduino descobre se o suíno entrou ou saiu pela ordem em que os feixes são cortados. Como os sensores ainda não chegaram, vamos usar <b>3 botões</b> para fingir que um animal passou:</p>
+  <table>
+    <tr><th>Botão</th><th>Pino</th><th>O que acontece quando você aperta</th></tr>
+    <tr><td><b>Botão 1 — ENTRADA</b></td><td>D2</td><td>O Arduino envia <code>{"baia":"A","evento":"entrada"}</code>, o LED verde acende e o buzzer dá um bipe agudo.</td></tr>
+    <tr><td><b>Botão 2 — SAÍDA</b></td><td>D3</td><td>Envia <code>{"baia":"A","evento":"saida"}</code>, o LED vermelho acende e o buzzer dá um bipe grave.</td></tr>
+    <tr><td><b>Botão 3 — BAIA</b></td><td>D4</td><td>Troca a baia: A → B → C → D → A. Os LEDs piscam e o buzzer apita <b>1 vez para A, 2 para B, 3 para C, 4 para D</b>.</td></tr>
+  </table>
+  <p>O caminho que a informação percorre é exatamente o mesmo do sistema final:</p>
+  <figure>
+    <svg viewBox="0 0 680 150" width="680">
+      <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b636b"/></marker></defs>
+      <g font-size="12" text-anchor="middle" font-family="Segoe UI, Arial">
+        <rect x="5" y="40" width="95" height="60" rx="8" fill="#fff4f7" stroke="#b8325a"/><text x="52" y="66" font-weight="700">Botão</text><text x="52" y="84" fill="#5b636b">você aperta</text>
+        <rect x="125" y="40" width="105" height="60" rx="8" fill="#eef6ff" stroke="#2563eb"/><text x="177" y="66" font-weight="700">Arduino</text><text x="177" y="84" fill="#5b636b">monta o JSON</text>
+        <rect x="255" y="40" width="105" height="60" rx="8" fill="#f4f6f8" stroke="#5b636b"/><text x="307" y="62" font-weight="700">Navegador</text><text x="307" y="78" fill="#5b636b">Chrome / Edge</text><text x="307" y="93" fill="#5b636b">lê o USB</text>
+        <rect x="385" y="40" width="130" height="60" rx="8" fill="#eefaf2" stroke="#1f7a46"/><text x="450" y="62" font-weight="700">Servidor</text><text x="450" y="78" fill="#5b636b">grava o evento</text><text x="450" y="93" fill="#5b636b">(local ou Render)</text>
+        <rect x="540" y="40" width="135" height="60" rx="8" fill="#fff7eb" stroke="#a15c00"/><text x="607" y="62" font-weight="700">Painel do site</text><text x="607" y="78" fill="#5b636b">mostra na hora</text><text x="607" y="93" fill="#5b636b">em todas as telas</text>
+        <line x1="100" y1="70" x2="122" y2="70" stroke="#5b636b" stroke-width="2" marker-end="url(#seta)"/>
+        <line x1="230" y1="70" x2="252" y2="70" stroke="#5b636b" stroke-width="2" marker-end="url(#seta)"/>
+        <line x1="360" y1="70" x2="382" y2="70" stroke="#5b636b" stroke-width="2" marker-end="url(#seta)"/>
+        <line x1="515" y1="70" x2="537" y2="70" stroke="#5b636b" stroke-width="2" marker-end="url(#seta)"/>
+        <text x="177" y="125" fill="#5b636b" font-size="11">cabo USB</text>
+        <text x="390" y="125" fill="#5b636b" font-size="11">internet ou rede local (POST /api/eventos)</text>
+        <text x="607" y="125" fill="#5b636b" font-size="11">WebSocket</text>
+      </g>
+    </svg>
+    <figcaption>Figura 1 — Do botão ao painel. O Arduino não tem internet: quem leva o dado ao servidor é o navegador.</figcaption>
+  </figure>
+  <div class="caixa porque"><b class="rotulo">Por que isso prova que o sistema funciona</b>
+  As linhas que o programa de teste envia são <b>idênticas</b> às do programa definitivo (<code>arduino_uno_serial.ino</code>). Se o painel registrar as entradas e saídas apertando botões, ele também vai registrar quando os sensores substituírem os botões — só muda <i>como</i> o Arduino decide que houve uma passagem.</div>
+
+  <h2>Duas formas de ver no site</h2>
+  <div class="duas">
+    <div class="caixa dica" style="margin:0"><b class="rotulo">Site no seu computador (local)</b>Você roda o servidor com <code>npm start</code> e abre <code>http://localhost:3000</code>. Funciona sem internet. Bom para ensaiar a apresentação.</div>
+    <div class="caixa dica" style="margin:0"><b class="rotulo">Site no Render (link público)</b>Você abre o link <code>https://….onrender.com</code> no Chrome ou Edge <b>do computador onde o Arduino está plugado</b>. Funciona também — veja os cuidados na parte 9.</div>
+  </div>
+</section>
+
+<!-- ═════════ 2. MATERIAIS ═════════ -->
+<section class="pagina">
+  <h1>2. Materiais</h1>
+  <table>
+    <tr><th style="width:9%">Qtd</th><th style="width:28%">Item</th><th>Para que serve / como reconhecer</th></tr>
+    <tr><td>1</td><td>Arduino Uno (original ou compatível)</td><td>O "cérebro". Placa azul com um conector USB quadrado (tipo B) e duas fileiras de furos pretos (os <i>headers</i>) com números impressos.</td></tr>
+    <tr><td>1</td><td>Cabo USB A–B</td><td>Liga o Arduino ao computador. Precisa ser cabo <b>de dados</b> (o que vem com o Arduino é). Cabo só de carga acende a placa mas o computador não a enxerga.</td></tr>
+    <tr><td>1</td><td>Protoboard (400 ou 830 furos)</td><td>Placa branca cheia de furos onde as peças são encaixadas sem solda.</td></tr>
+    <tr><td>3</td><td>Mini botões (push-button / chave táctil)</td><td>Botõezinhos quadrados de 4 perninhas (às vezes 2). Substituem os sensores por enquanto.</td></tr>
+    <tr><td>2</td><td>LEDs (1 verde e 1 vermelho, ou as cores que tiver)</td><td>Mostram o que aconteceu: verde = entrada, vermelho = saída. Têm uma perna mais comprida (o +).</td></tr>
+    <tr><td>2</td><td>Resistores de 220 Ω</td><td>Protegem os LEDs. Listras: <b>vermelho, vermelho, marrom</b> (+ dourado). Valores entre 150 Ω e 1 kΩ também servem (quanto maior, mais fraco o brilho).</td></tr>
+    <tr><td>1</td><td>Buzzer (ativo ou passivo)</td><td>Cilindro preto pequeno que apita. Opcional, mas ajuda muito a saber que o aperto foi aceito.</td></tr>
+    <tr><td>~12</td><td>Jumpers macho-macho</td><td>Fios com pino nas duas pontas. Use os mais curtos que alcançarem.</td></tr>
+    <tr><td>1</td><td>Computador com Windows e Chrome ou Edge</td><td>Para gravar o programa e abrir o site. Firefox e Safari <b>não</b> conseguem ler o USB.</td></tr>
+  </table>
+  <div class="caixa atencao"><b class="rotulo">Não tem resistor?</b> Não ligue o LED direto no pino — ele pode queimar e forçar o pino do Arduino. Se não tiver resistor, pule as etapas dos LEDs externos: o programa continua funcionando, e o LED "L" da própria placa (ligado ao D13) acende a cada saída.</div>
+  <div class="caixa dica"><b class="rotulo">O mínimo para o teste do site</b> Arduino + cabo + protoboard + 3 botões + jumpers. LEDs e buzzer são só para dar retorno visual/sonoro — o site funciona sem eles.</div>
+</section>
+
+<!-- ═════════ 3. CUIDADOS ═════════ -->
+<section>
+  <h1>3. Cuidados antes de começar</h1>
+  <div class="caixa perigo"><b class="rotulo">Regra de ouro</b> Monte e mexa no circuito sempre com o <b>cabo USB desconectado</b>. Só plugue depois de conferir a etapa 8.</div>
+  <ul>
+    <li><b>Nunca ligue o 5V direto no GND</b> (nem por um jumper "esquecido"): isso é um curto-circuito. Neste circuito <b>não usamos o 5V</b> em nenhum momento — só GND e os pinos digitais. Se você vir um fio no pino 5V, ele está errado.</li>
+    <li><b>Não use os pinos 0 e 1</b> (RX e TX): eles são a própria comunicação USB. Fio neles atrapalha a gravação e a leitura.</li>
+    <li>Encaixe as pernas <b>até o fundo</b> do furo; peça meio encaixada é a causa nº 1 de "não funciona".</li>
+    <li>Trabalhe numa mesa sem objetos metálicos soltos (clipes, grampos) embaixo do Arduino: a parte de baixo da placa tem solda exposta.</li>
+    <li>Se sentir cheiro de queimado ou a placa esquentar: <b>puxe o USB na hora</b> e procure o curto.</li>
+  </ul>
+</section>
+
+<!-- ═════════ 4. CONHECENDO AS PEÇAS ═════════ -->
+<section class="pagina">
+  <h1>4. Conhecendo as peças</h1>
+  <h2>4.1 A protoboard — quais furos estão ligados</h2>
+  <p>Por dentro da protoboard existem lâminas de metal que ligam alguns furos entre si. <b>Duas pernas no mesmo grupo ligado estão conectadas</b>, como se houvesse um fio entre elas.</p>
+  <figure><svg id="fig-proto" viewBox="0 0 640 330" width="640"></svg>
+    <figcaption>Figura 2 — Os grupos ligados por dentro (em destaque). Cada coluna numerada tem duas metades de 5 furos (a–e e f–j), separadas pelo canal do meio.</figcaption></figure>
+  <ul>
+    <li><b>Colunas numeradas (1, 2, 3…):</b> os 5 furos <b>a, b, c, d, e</b> de uma mesma coluna estão ligados. Os 5 furos <b>f, g, h, i, j</b> também, mas <b>separados</b> dos de cima pelo canal do meio.</li>
+    <li><b>Trilhas laterais (+ vermelho e − azul):</b> correm no comprimento da placa; todos os furos de uma mesma linha estão ligados. Vamos usar as linhas <b>azuis (−)</b> para o GND.</li>
+    <li>As trilhas de cima <b>não</b> estão ligadas às de baixo — por isso faremos uma "ponte" com um jumper.</li>
+  </ul>
+  <div class="caixa atencao"><b class="rotulo">Protoboard de 830 furos</b> Em alguns modelos grandes, as trilhas laterais são <b>cortadas no meio</b> (a linha vermelha/azul impressa tem uma falha). Se for o seu caso, monte tudo na metade esquerda — o circuito inteiro cabe nas colunas 1 a 30.</div>
+  <div class="caixa dica"><b class="rotulo">Letras e números da sua placa</b> As figuras seguem a numeração impressa da maioria das protoboards (a–e em cima, f–j embaixo, colunas 1 a 30). Se a sua estiver ao contrário, tudo bem: o que importa é a <b>ideia</b> (qual perna fica no mesmo grupo de qual), não a letra.</div>
+</section>
+
+<section class="pagina">
+  <h2>4.2 O mini botão de 4 pernas</h2>
+  <p>O botão táctil tem 4 pernas, mas por dentro são só <b>2 contatos</b>: as pernas vêm ligadas aos pares. Quando você aperta, os dois pares se unem.</p>
+  <figure><svg viewBox="0 0 640 210" width="640">
+    <g font-family="Segoe UI, Arial" font-size="12">
+      <!-- botão vista de cima -->
+      <rect x="60" y="40" width="120" height="120" rx="8" fill="#3a3f45"/>
+      <circle cx="120" cy="100" r="32" fill="#1f2226" stroke="#6b7178" stroke-width="3"/>
+      <g fill="#c9ced3" stroke="#7b8187"><rect x="40" y="52" width="22" height="10"/><rect x="178" y="52" width="22" height="10"/><rect x="40" y="138" width="22" height="10"/><rect x="178" y="138" width="22" height="10"/></g>
+      <text x="25" y="61" text-anchor="end" font-weight="700">1</text><text x="215" y="61" font-weight="700">2</text>
+      <text x="25" y="147" text-anchor="end" font-weight="700">3</text><text x="215" y="147" font-weight="700">4</text>
+      <path d="M62,57 L178,57" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4"/>
+      <path d="M62,143 L178,143" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4"/>
+      <text x="120" y="185" text-anchor="middle" fill="#5b636b">Exemplo: 1–2 sempre ligados; 3–4 sempre ligados.</text>
+      <text x="120" y="200" text-anchor="middle" fill="#5b636b">(no seu botão podem ser 1–3 e 2–4)</text>
+      <!-- regra diagonal -->
+      <rect x="350" y="40" width="120" height="120" rx="8" fill="#3a3f45"/>
+      <circle cx="410" cy="100" r="32" fill="#1f2226" stroke="#6b7178" stroke-width="3"/>
+      <g fill="#c9ced3" stroke="#7b8187"><rect x="330" y="52" width="22" height="10"/><rect x="468" y="52" width="22" height="10"/><rect x="330" y="138" width="22" height="10"/><rect x="468" y="138" width="22" height="10"/></g>
+      <circle cx="335" cy="57" r="9" fill="none" stroke="#1f9d55" stroke-width="3"/>
+      <circle cx="485" cy="143" r="9" fill="none" stroke="#1f9d55" stroke-width="3"/>
+      <line x1="345" y1="65" x2="476" y2="136" stroke="#1f9d55" stroke-width="2.5"/>
+      <text x="410" y="185" text-anchor="middle" font-weight="700" fill="#1f7a46">REGRA DA DIAGONAL</text>
+      <text x="410" y="200" text-anchor="middle" fill="#5b636b">Use duas pernas em cantos opostos: sempre funciona.</text>
+    </g></svg>
+    <figcaption>Figura 3 — À esquerda, como as pernas se ligam por dentro. À direita, a regra que evita erro: ligue o fio do pino numa perna e o GND na perna do canto oposto.</figcaption></figure>
+  <div class="caixa porque"><b class="rotulo">Por que a diagonal</b> Se você usar duas pernas que já são ligadas por dentro, o Arduino vai achar que o botão está <b>sempre apertado</b>. Pernas em cantos opostos nunca são do mesmo par, então só se ligam quando você aperta — vale para qualquer posição em que o botão foi encaixado.</div>
+  <p><b>Botão de 2 pernas?</b> Mais fácil ainda: uma perna vai para o fio do pino, a outra para o GND.</p>
+  <p><b>Como conferir com multímetro (opcional):</b> na escala de continuidade (o símbolo de "som"), encoste nas duas pernas escolhidas: solto = sem bipe; apertado = bipe.</p>
+
+  <h2>4.3 O LED — tem lado certo</h2>
+  <div class="duas">
+    <figure style="margin:0"><svg viewBox="0 0 300 200" width="300">
+      <g font-family="Segoe UI, Arial" font-size="12">
+        <path d="M110,30 a40,40 0 0 1 80,0 v60 h-80 z" fill="#ef4444" fill-opacity=".85" stroke="#991b1b"/>
+        <rect x="104" y="90" width="92" height="10" fill="#dc2626" stroke="#991b1b"/>
+        <line x1="190" y1="90" x2="190" y2="100" stroke="#fff" stroke-width="3"/>
+        <line x1="130" y1="100" x2="130" y2="190" stroke="#8a8f96" stroke-width="4"/>
+        <line x1="170" y1="100" x2="170" y2="160" stroke="#8a8f96" stroke-width="4"/>
+        <text x="120" y="182" text-anchor="end" font-weight="700">perna longa</text>
+        <text x="120" y="196" text-anchor="end">ÂNODO (+)</text>
+        <text x="180" y="150" font-weight="700">perna curta</text>
+        <text x="180" y="164">CÁTODO (−)</text>
+        <text x="205" y="98">lado reto</text>
+      </g></svg>
+      <figcaption>Figura 4 — Perna longa = +, perna curta = − (lado reto da borda).</figcaption></figure>
+    <div>
+      <p>O LED só acende num sentido. A <b>perna mais comprida (+)</b> recebe o sinal do Arduino (passando pelo resistor) e a <b>perna curta (−)</b> vai para o GND.</p>
+      <p>Se as pernas já foram cortadas do mesmo tamanho, olhe a borda do LED: o lado <b>reto</b> é o −.</p>
+      <p>LED ao contrário <b>não queima</b>, só não acende — basta virar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pagina">
+  <h2>4.4 O resistor de 220 Ω</h2>
+  <div class="duas">
+    <figure style="margin:0"><svg viewBox="0 0 300 110" width="300">
+      <g font-family="Segoe UI, Arial" font-size="11">
+        <line x1="10" y1="45" x2="290" y2="45" stroke="#8a8f96" stroke-width="3"/>
+        <rect x="80" y="28" width="140" height="34" rx="14" fill="#e8d3a9" stroke="#a88a54"/>
+        <rect x="100" y="28" width="10" height="34" fill="#dc2626"/><rect x="120" y="28" width="10" height="34" fill="#dc2626"/><rect x="140" y="28" width="10" height="34" fill="#7c4a1e"/><rect x="190" y="28" width="10" height="34" fill="#c8a227"/>
+        <text x="105" y="82" text-anchor="middle">2</text><text x="125" y="82" text-anchor="middle">2</text><text x="145" y="82" text-anchor="middle">×10</text><text x="195" y="82" text-anchor="middle">±5%</text>
+        <text x="150" y="102" text-anchor="middle" font-weight="700">vermelho · vermelho · marrom · dourado = 220 Ω</text>
+      </g></svg>
+      <figcaption>Figura 5 — Código de cores do resistor de 220 Ω (4 faixas).</figcaption></figure>
+    <div>
+      <p>O resistor limita a corrente para o LED não queimar. Ele <b>não tem lado</b>: pode encaixar de qualquer jeito.</p>
+      <p>Resistor de 5 faixas (mais fininhas, geralmente fundo azul): 220 Ω = <b>vermelho, vermelho, preto, preto, marrom</b>.</p>
+    </div>
+  </div>
+
+  <h2>4.5 O buzzer — ativo ou passivo?</h2>
+  <ul>
+    <li><b>Buzzer ativo</b>: costuma ter um adesivo por cima e a parte de baixo fechada (resina preta). Apita sozinho quando recebe energia.</li>
+    <li><b>Buzzer passivo</b>: sem adesivo, por baixo dá para ver a plaquinha verde. Precisa que o Arduino "toque" uma frequência.</li>
+  </ul>
+  <p>O programa de teste usa <code>tone()</code>, que funciona com os dois tipos (no ativo o som fica um pouco diferente, mas apita). Se o buzzer tiver uma perna mais longa ou um <b>"+"</b> marcado, essa perna vai para o pino D11 e a outra para o GND. O passivo não tem lado.</p>
+
+  <h2>4.6 Os pinos do Arduino Uno que vamos usar</h2>
+  <figure><svg id="fig-uno" viewBox="0 0 640 175" width="640"></svg>
+    <figcaption>Figura 6 — Arduino Uno visto de cima, com o USB à esquerda. Em destaque, os únicos pinos usados neste guia: GND, 13, 12, 11, 4, 3 e 2 (todos na fileira de cima).</figcaption></figure>
+  <ul>
+    <li>Os números impressos ao lado da fileira de cima (<b>13, 12, ~11 … 4, ~3, 2</b>) são os pinos digitais. O "~" só indica que o pino também faz PWM — ignore.</li>
+    <li>O <b>GND</b> que vamos usar é o que fica <b>logo à esquerda do 13</b>, na mesma fileira. Os GNDs da fileira de baixo (perto do "5V") são iguais e também servem.</li>
+    <li>O LED "<b>L</b>" soldado na placa está ligado ao pino 13: ele vai acender junto com o LED vermelho.</li>
+  </ul>
+</section>
+
+<!-- ═════════ 5. ESQUEMA ═════════ -->
+<section class="pagina">
+  <h1>5. O circuito completo</h1>
+  <p>Antes de montar, veja o circuito inteiro de dois jeitos: o <b>esquema</b> (como as peças se ligam eletricamente) e a <b>protoboard pronta</b> (onde cada perna entra).</p>
+  <figure><svg viewBox="0 0 640 300" width="620">
+    <g font-family="Segoe UI, Arial" font-size="12">
+      <rect x="20" y="20" width="130" height="260" rx="8" fill="#eef6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="85" y="45" text-anchor="middle" font-weight="700">ARDUINO UNO</text>
+      <g text-anchor="end">
+        <text x="145" y="74">D2</text><text x="145" y="114">D3</text><text x="145" y="154">D4</text>
+        <text x="145" y="194">D12</text><text x="145" y="224">D13</text><text x="145" y="254">D11</text>
+      </g>
+      <text x="35" y="270" fill="#5b636b" font-size="10">INPUT_PULLUP em D2–D4</text>
+      <!-- GND bus -->
+      <line x1="590" y1="60" x2="590" y2="270" stroke="#222" stroke-width="2.5"/>
+      <text x="597" y="290" font-weight="700">GND</text>
+      <line x1="575" y1="275" x2="605" y2="275" stroke="#222" stroke-width="2.5"/><line x1="581" y1="281" x2="599" y2="281" stroke="#222" stroke-width="2"/><line x1="587" y1="287" x2="593" y2="287" stroke="#222" stroke-width="1.5"/>
+      <!-- botões -->
+      <g stroke-width="2.5" fill="none">
+        <path d="M150,70 H330" stroke="#1f9d55"/><path d="M150,110 H330" stroke="#2563eb"/><path d="M150,150 H330" stroke="#d4a106"/>
+      </g>
+      <g id="sw" stroke="#222" stroke-width="2" fill="none">
+        <path d="M330,70 h20 M350,70 l32,-14 M384,70 h206"/><circle cx="350" cy="70" r="3" fill="#222"/><circle cx="384" cy="70" r="3" fill="#222"/><path d="M366,48 v8 M358,48 h16"/>
+        <path d="M330,110 h20 M350,110 l32,-14 M384,110 h206"/><circle cx="350" cy="110" r="3" fill="#222"/><circle cx="384" cy="110" r="3" fill="#222"/><path d="M366,88 v8 M358,88 h16"/>
+        <path d="M330,150 h20 M350,150 l32,-14 M384,150 h206"/><circle cx="350" cy="150" r="3" fill="#222"/><circle cx="384" cy="150" r="3" fill="#222"/><path d="M366,128 v8 M358,128 h16"/>
+      </g>
+      <text x="420" y="64">Botão 1 — ENTRADA</text><text x="420" y="104">Botão 2 — SAÍDA</text><text x="420" y="144">Botão 3 — BAIA</text>
+      <!-- LEDs -->
+      <path d="M150,190 H250" stroke="#ea7a12" stroke-width="2.5"/>
+      <path d="M150,220 H250" stroke="#8a8f96" stroke-width="2.5"/>
+      <g stroke="#222" stroke-width="2" fill="#fff">
+        <rect x="250" y="183" width="50" height="14"/><rect x="250" y="213" width="50" height="14"/>
+        <path d="M300,190 H360 M380,190 H590" fill="none"/><path d="M360,180 v20 l20,-10 z" fill="#22c55e"/><path d="M380,180 v20" />
+        <path d="M300,220 H360 M380,220 H590" fill="none"/><path d="M360,210 v20 l20,-10 z" fill="#ef4444"/><path d="M380,210 v20"/>
+      </g>
+      <text x="275" y="178" text-anchor="middle" font-size="11">220 Ω</text><text x="275" y="243" text-anchor="middle" font-size="11">220 Ω</text>
+      <text x="400" y="184">LED verde</text><text x="400" y="214">LED vermelho</text>
+      <!-- buzzer -->
+      <path d="M150,250 H360" stroke="#7c3aed" stroke-width="2.5"/>
+      <g stroke="#222" stroke-width="2" fill="#fff"><rect x="360" y="238" width="30" height="24" rx="4"/><path d="M390,250 H590" fill="none"/></g>
+      <text x="375" y="254" text-anchor="middle" font-size="10">BZ</text><text x="400" y="244">Buzzer</text>
+      <g fill="#222"><circle cx="590" cy="70" r="3.5"/><circle cx="590" cy="110" r="3.5"/><circle cx="590" cy="150" r="3.5"/><circle cx="590" cy="190" r="3.5"/><circle cx="590" cy="220" r="3.5"/><circle cx="590" cy="250" r="3.5"/></g>
+    </g></svg>
+    <figcaption>Figura 7 — Esquema elétrico. Cada botão liga um pino ao GND; cada LED vai do pino, pelo resistor, ao GND; o buzzer vai do D11 ao GND.</figcaption></figure>
+  <div class="caixa porque"><b class="rotulo">Por que o botão não precisa de resistor nem de 5V</b>
+  O programa liga o <b>pull-up interno</b> (<code>INPUT_PULLUP</code>): um resistor que já existe dentro do Arduino e mantém o pino em HIGH (5 V) enquanto o botão está solto. Ao apertar, o botão liga o pino ao GND e ele vai a LOW (0 V). O Arduino entende <b>LOW = apertado</b>. É o mesmo comportamento do sensor infravermelho (LOW = feixe cortado), por isso o projeto final também não precisa de resistor nos sensores.</div>
+</section>
+
+<section class="pagina">
+  <h2>Protoboard pronta</h2>
+  <figure><svg class="placa" data-ate="99" viewBox="0 0 660 470" width="660"></svg>
+    <figcaption>Figura 8 — Montagem completa (protoboard de 30 colunas, Arduino abaixo, USB à esquerda).</figcaption></figure>
+  <h2>Tabela fio a fio</h2>
+  <table>
+    <tr><th>#</th><th>Peça / fio</th><th>De</th><th>Para</th><th>Cor</th></tr>
+    <tr><td>1</td><td>Jumper GND</td><td>Arduino <b>GND</b> (ao lado do 13)</td><td>Trilha <b>− de baixo</b>, perto da coluna 1</td><td>preto</td></tr>
+    <tr><td>2</td><td>Ponte de GND</td><td>Trilha − de baixo (ponta esquerda)</td><td>Trilha <b>− de cima</b> (ponta esquerda)</td><td>preto</td></tr>
+    <tr><td>3</td><td>LED vermelho: sinal</td><td>Arduino <b>13</b></td><td><b>j3</b></td><td>cinza</td></tr>
+    <tr><td>4</td><td>Resistor 220 Ω</td><td><b>h3</b></td><td><b>h6</b></td><td>—</td></tr>
+    <tr><td>5</td><td>LED vermelho</td><td>perna longa (+) em <b>g6</b></td><td>perna curta (−) em <b>g7</b></td><td>—</td></tr>
+    <tr><td>6</td><td>GND do LED vermelho</td><td><b>j7</b></td><td>trilha − de baixo</td><td>preto</td></tr>
+    <tr><td>7</td><td>LED verde: sinal</td><td>Arduino <b>12</b></td><td><b>j9</b></td><td>laranja</td></tr>
+    <tr><td>8</td><td>Resistor 220 Ω</td><td><b>h9</b></td><td><b>h12</b></td><td>—</td></tr>
+    <tr><td>9</td><td>LED verde</td><td>perna longa (+) em <b>g12</b></td><td>perna curta (−) em <b>g13</b></td><td>—</td></tr>
+    <tr><td>10</td><td>GND do LED verde</td><td><b>j13</b></td><td>trilha − de baixo</td><td>preto</td></tr>
+    <tr><td>11</td><td>Buzzer: sinal</td><td>Arduino <b>11</b></td><td><b>j15</b></td><td>roxo</td></tr>
+    <tr><td>12</td><td>Buzzer</td><td>perna + em <b>g15</b></td><td>perna − em <b>g18</b></td><td>—</td></tr>
+    <tr><td>13</td><td>GND do buzzer</td><td><b>j18</b></td><td>trilha − de baixo</td><td>preto</td></tr>
+    <tr><td>14</td><td>Botão 3 (BAIA)</td><td colspan="2">pernas em <b>e20, e22, f20, f22</b> (sobre o canal do meio)</td><td>—</td></tr>
+    <tr><td>15</td><td>Botão 3: sinal / GND</td><td>Arduino <b>4</b> → <b>j20</b></td><td><b>a22</b> → trilha − de cima</td><td>amarelo / preto</td></tr>
+    <tr><td>16</td><td>Botão 2 (SAÍDA)</td><td colspan="2">pernas em <b>e24, e26, f24, f26</b></td><td>—</td></tr>
+    <tr><td>17</td><td>Botão 2: sinal / GND</td><td>Arduino <b>3</b> → <b>j24</b></td><td><b>a26</b> → trilha − de cima</td><td>azul / preto</td></tr>
+    <tr><td>18</td><td>Botão 1 (ENTRADA)</td><td colspan="2">pernas em <b>e28, e30, f28, f30</b></td><td>—</td></tr>
+    <tr><td>19</td><td>Botão 1: sinal / GND</td><td>Arduino <b>2</b> → <b>j28</b></td><td><b>a30</b> → trilha − de cima</td><td>verde / preto</td></tr>
+  </table>
+</section>
+
+<!-- ═════════ 6. MONTAGEM ═════════ -->
+<section class="pagina">
+  <h1>6. Montagem passo a passo</h1>
+  <p>Cada etapa mostra a protoboard com <b>tudo o que já foi montado</b>; a peça nova da etapa aparece <b>destacada com contorno rosa</b>. Lembre: <b>USB desconectado</b> durante toda a montagem.</p>
+
+  <h2><span class="etapa">Etapa 1</span>GND: o "negativo" comum</h2>
+  <figure><svg class="placa" data-ate="1" viewBox="0 0 660 470" width="600"></svg><figcaption>Figura 9 — Etapa 1: GND do Arduino na trilha − de baixo e ponte para a trilha − de cima.</figcaption></figure>
+  <div class="passo"><div class="chk"></div><div>Posicione a protoboard com a <b>coluna 1 à esquerda</b> e o Arduino abaixo dela, com o conector USB virado para a <b>esquerda</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Jumper <b>preto</b>: do pino <b>GND</b> do Arduino (o da fileira de cima, logo à esquerda do 13) até um furo da <b>trilha azul (−) de baixo</b>, na ponta esquerda.</div></div>
+  <div class="passo"><div class="chk"></div><div>Outro jumper <b>preto</b>: da trilha <b>− de baixo</b> até a trilha <b>− de cima</b>, contornando a ponta esquerda da placa. Agora as duas trilhas azuis são GND.</div></div>
+  <div class="caixa porque"><b class="rotulo">Por quê</b> Toda peça precisa de um caminho de volta para o Arduino (o GND). Colocando o GND nas trilhas, qualquer furo delas vira um "GND de reserva" pertinho de cada peça.</div>
+</section>
+
+<section class="pagina">
+  <h2><span class="etapa">Etapa 2</span>Botão 1 — ENTRADA (pino D2)</h2>
+  <figure><svg class="placa" data-ate="2" viewBox="0 0 660 470" width="600"></svg><figcaption>Figura 10 — Etapa 2: Botão 1 sobre o canal do meio, sinal em j28 (D2) e GND em a30.</figcaption></figure>
+  <div class="passo"><div class="chk"></div><div>Encaixe o botão <b>atravessando o canal do meio</b>: duas pernas em cima (<b>e28</b> e <b>e30</b>) e duas embaixo (<b>f28</b> e <b>f30</b>). Ele deve "abraçar" o canal. Empurre até ficar firme; se as pernas forem tortas, endireite com o dedo antes.</div></div>
+  <div class="passo"><div class="chk"></div><div>Jumper <b>verde</b>: do pino <b>2</b> do Arduino até o furo <b>j28</b> (mesma coluna da perna f28).</div></div>
+  <div class="passo"><div class="chk"></div><div>Jumper <b>preto</b>: do furo <b>a30</b> (mesma coluna da perna e30) até a <b>trilha − de cima</b>.</div></div>
+  <div class="caixa porque"><b class="rotulo">Por que f28 e e30</b> São pernas em <b>cantos opostos</b> do botão (regra da diagonal, Figura 3). Assim o pino D2 só encontra o GND quando você aperta.</div>
+  <div class="caixa dica"><b class="rotulo">O botão não encaixa atravessando o canal?</b> Alguns botões têm pernas curtas demais. Gire o botão 90° e tente de novo; ou encaixe-o inteiro numa metade (pernas em 4 colunas diferentes) e use duas pernas em cantos opostos, cada uma numa coluna própria, para o fio do pino e para o GND.</div>
+</section>
+
+<section class="pagina">
+  <h2><span class="etapa">Etapa 3</span>Botão 2 — SAÍDA (pino D3)</h2>
+  <figure><svg class="placa" data-ate="3" viewBox="0 0 660 470" width="600"></svg><figcaption>Figura 11 — Etapa 3: Botão 2 (sinal em j24, GND em a26).</figcaption></figure>
+  <div class="passo"><div class="chk"></div><div>Botão nas posições <b>e24, e26, f24, f26</b>, atravessando o canal, igual ao anterior.</div></div>
+  <div class="passo"><div class="chk"></div><div>Jumper <b>azul</b>: pino <b>3</b> do Arduino → <b>j24</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Jumper <b>preto</b>: <b>a26</b> → trilha <b>− de cima</b>.</div></div>
+
+  <h2><span class="etapa">Etapa 4</span>Botão 3 — TROCA DE BAIA (pino D4)</h2>
+  <figure><svg class="placa" data-ate="4" viewBox="0 0 660 470" width="600"></svg><figcaption>Figura 12 — Etapa 4: Botão 3 (sinal em j20, GND em a22).</figcaption></figure>
+  <div class="passo"><div class="chk"></div><div>Botão em <b>e20, e22, f20, f22</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Jumper <b>amarelo</b>: pino <b>4</b> → <b>j20</b>. Jumper <b>preto</b>: <b>a22</b> → trilha <b>− de cima</b>.</div></div>
+  <div class="caixa dica"><b class="rotulo">Pausa opcional</b> Com só os botões montados você já pode pular para a parte 7, gravar e testar o site. LEDs e buzzer podem vir depois.</div>
+</section>
+
+<section class="pagina">
+  <h2><span class="etapa">Etapa 5</span>LED vermelho — SAÍDA (pino D13)</h2>
+  <figure><svg class="placa" data-ate="5" viewBox="0 0 660 470" width="600"></svg><figcaption>Figura 13 — Etapa 5: D13 → resistor → LED vermelho → GND.</figcaption></figure>
+  <div class="passo"><div class="chk"></div><div>Jumper <b>cinza</b>: pino <b>13</b> → <b>j3</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Resistor de 220 Ω: uma perna em <b>h3</b>, a outra em <b>h6</b> (dobre as pernas em "U" para alcançar).</div></div>
+  <div class="passo"><div class="chk"></div><div>LED vermelho: <b>perna longa (+) em g6</b> (mesma coluna da ponta do resistor) e <b>perna curta (−) em g7</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Jumper <b>preto</b>: <b>j7</b> → trilha <b>− de baixo</b>.</div></div>
+  <div class="caixa porque"><b class="rotulo">O caminho da corrente</b> pino 13 → coluna 3 → resistor → coluna 6 → LED (+ para −) → coluna 7 → GND. Se qualquer pedaço faltar, o LED não acende.</div>
+
+  <h2><span class="etapa">Etapa 6</span>LED verde — ENTRADA (pino D12)</h2>
+  <figure><svg class="placa" data-ate="6" viewBox="0 0 660 470" width="600"></svg><figcaption>Figura 14 — Etapa 6: D12 → resistor → LED verde → GND.</figcaption></figure>
+  <div class="passo"><div class="chk"></div><div>Jumper <b>laranja</b>: pino <b>12</b> → <b>j9</b>. Resistor de <b>h9</b> a <b>h12</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>LED verde: <b>perna longa em g12</b>, <b>perna curta em g13</b>. Jumper <b>preto</b>: <b>j13</b> → trilha − de baixo.</div></div>
+</section>
+
+<section class="pagina">
+  <h2><span class="etapa">Etapa 7</span>Buzzer (pino D11)</h2>
+  <figure><svg class="placa" data-ate="7" viewBox="0 0 660 470" width="600"></svg><figcaption>Figura 15 — Etapa 7: D11 → buzzer → GND.</figcaption></figure>
+  <div class="passo"><div class="chk"></div><div>Jumper <b>roxo</b>: pino <b>11</b> → <b>j15</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Buzzer: perna <b>+</b> (a mais longa, ou a marcada) em <b>g15</b>; a outra perna na coluna mais próxima que ela alcançar (<b>g18</b> na figura; se as pernas forem mais próximas, use <b>g17</b>).</div></div>
+  <div class="passo"><div class="chk"></div><div>Jumper <b>preto</b>: da mesma coluna da perna − (ex.: <b>j18</b>) → trilha − de baixo.</div></div>
+  <div class="caixa atencao"><b class="rotulo">Atenção</b> As duas pernas do buzzer precisam ficar em <b>colunas diferentes</b>. Na mesma coluna elas ficam em curto e o buzzer nunca apita.</div>
+
+  <h2><span class="etapa">Etapa 8</span>Conferência final (ainda sem USB)</h2>
+  <div class="passo"><div class="chk"></div><div>Nenhum fio no pino <b>5V</b>, <b>3.3V</b>, <b>VIN</b>, <b>0</b> ou <b>1</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Os 3 botões atravessam o canal do meio e usam pernas em <b>cantos opostos</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Cada LED tem um <b>resistor</b> entre o pino e a perna longa; a perna curta vai ao GND.</div></div>
+  <div class="passo"><div class="chk"></div><div>As duas trilhas azuis (−) estão ligadas entre si e ao GND do Arduino.</div></div>
+  <div class="passo"><div class="chk"></div><div>Nenhuma perna de resistor ou LED encostando em outra perna "por fora" da protoboard.</div></div>
+  <div class="passo"><div class="chk"></div><div>Puxe levemente cada jumper: nenhum deve sair sozinho.</div></div>
+</section>
+
+<!-- ═════════ 7. GRAVANDO ═════════ -->
+<section class="pagina">
+  <h1>7. Instalando a Arduino IDE e gravando o programa</h1>
+  <h2>7.1 Instalar a Arduino IDE (só na primeira vez)</h2>
+  <div class="passo"><div class="chk"></div><div>Acesse <b>arduino.cc/en/software</b>, baixe a <b>Arduino IDE 2</b> para Windows e instale (pode aceitar tudo o que ela perguntar, inclusive a instalação de <b>drivers</b>).</div></div>
+  <div class="caixa atencao"><b class="rotulo">Arduino "compatível" (clone)</b> Muitos Arduinos baratos usam o chip <b>CH340</b> no lugar do chip original. Se, ao plugar, nenhuma porta COM nova aparecer, instale o driver CH340 (busque por "driver CH340 Windows" no site do fabricante <b>WCH</b>) e reinicie o computador.</div>
+
+  <h2>7.2 Abrir o programa de teste</h2>
+  <div class="passo"><div class="chk"></div><div>Na pasta do projeto, entre em <code>suinotech-monitoramento\hardware\teste_3_botoes\</code> e dê dois cliques em <b><code>teste_3_botoes.ino</code></b>. A IDE abre com o código.</div></div>
+  <div class="caixa dica"><b class="rotulo">Por que uma pasta com o mesmo nome</b> A Arduino IDE exige que o arquivo <code>.ino</code> fique numa pasta de mesmo nome. Se ela pedir para "criar uma pasta", aceite.</div>
+
+  <h2>7.3 Escolher a placa e a porta</h2>
+  <div class="passo"><div class="chk"></div><div>Agora sim: <b>plugue o cabo USB</b> no Arduino e no computador. O LED verde "ON" da placa acende.</div></div>
+  <div class="passo"><div class="chk"></div><div>Menu <b>Ferramentas › Placa › Arduino AVR Boards › Arduino Uno</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Menu <b>Ferramentas › Porta</b> e escolha a <b>COM</b> que aparece (ex.: <code>COM3</code>). Não sabe qual? Desplugue o USB, veja a lista, plugue de novo: a que apareceu é a do Arduino.</div></div>
+
+  <h2>7.4 Gravar (carregar)</h2>
+  <div class="passo"><div class="chk"></div><div>Clique no botão <b>Carregar</b> (a seta "→" no topo). A IDE compila e grava. Os LEDs TX/RX da placa piscam rápido.</div></div>
+  <div class="passo"><div class="chk"></div><div>Espere a mensagem <b>"Carregamento concluído"</b> (ou "Done uploading") na parte de baixo.</div></div>
+  <div class="passo"><div class="chk"></div><div>Logo depois, os dois LEDs da protoboard piscam <b>3 vezes</b>: o programa está rodando.</div></div>
+  <div class="caixa atencao"><b class="rotulo">Deu erro ao carregar?</b> "Port busy / acesso negado": feche o site (aba do Chrome/Edge conectada) e o Monitor Serial e tente de novo — só um programa usa a porta por vez. Outros erros: veja a parte 11.</div>
+</section>
+
+<!-- ═════════ 8. MONITOR SERIAL ═════════ -->
+<section class="pagina">
+  <h1>8. Primeiro teste: Monitor Serial</h1>
+  <p>Antes de ir para o site, confirme que o Arduino está "falando". O Monitor Serial mostra exatamente o texto que o Arduino envia pelo USB.</p>
+  <div class="passo"><div class="chk"></div><div>Na IDE: <b>Ferramentas › Monitor Serial</b> (ou o ícone de lupa no canto superior direito).</div></div>
+  <div class="passo"><div class="chk"></div><div>Na parte de baixo da janela do monitor, ajuste a velocidade para <b>9600 baud</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Aperte o botão <b>RESET</b> do Arduino (botãozinho perto do USB). Deve aparecer:</div></div>
+  <pre>{"status":"pronto","modo":"teste-botoes","baia":"A"}</pre>
+  <div class="passo"><div class="chk"></div><div>Aperte o <b>Botão 1</b>: LED verde acende, bipe agudo, e aparece <code>{"baia":"A","evento":"entrada"}</code>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Aperte o <b>Botão 2</b>: LED vermelho, bipe grave, <code>{"baia":"A","evento":"saida"}</code>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Aperte o <b>Botão 3</b>: 2 piscadas/bipes e <code>{"status":"baia","baia":"B"}</code>. Agora os botões 1 e 2 registram na baia B.</div></div>
+  <pre>{"status":"pronto","modo":"teste-botoes","baia":"A"}
+{"baia":"A","evento":"entrada"}
+{"baia":"A","evento":"saida"}
+{"status":"baia","baia":"B"}
+{"baia":"B","evento":"entrada"}</pre>
+  <div class="caixa perigo"><b class="rotulo">Muito importante</b> <b>Feche o Monitor Serial</b> (ou a Arduino IDE inteira) antes de conectar pelo site. Se ele estiver aberto, o navegador mostra "Failed to open serial port" porque a porta já está em uso.</div>
+  <div class="caixa porque"><b class="rotulo">E as linhas com "status"?</b> São só informativas. O site ignora qualquer linha com <code>"status"</code>, então trocar de baia não cria nenhum registro — apenas entradas e saídas são gravadas.</div>
+  <div class="caixa dica"><b class="rotulo">Segurei o botão e só contou uma vez — está certo?</b> Sim. O programa só conta no instante em que o botão <b>afunda</b>, e ignora um novo aperto do mesmo botão antes de 250 ms (o mesmo filtro do requisito RNF05 do TCC). Para registrar várias, solte e aperte de novo.</div>
+</section>
+
+<!-- ═════════ 9. SITE ═════════ -->
+<section class="pagina">
+  <h1>9. Vendo as entradas e saídas no site</h1>
+  <h2>9.1 Opção A — site no seu computador (local)</h2>
+  <div class="passo"><div class="chk"></div><div>Instale o <b>Node.js</b> (versão 18 ou mais nova) se ainda não tiver, em <b>nodejs.org</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Abra o terminal na pasta <code>suinotech-monitoramento\backend</code> e rode (só na primeira vez) <code>npm install</code>; depois, sempre, <code>npm start</code>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Abra no <b>Chrome ou Edge</b>: <code>http://localhost:3000</code> e vá até a seção <b>Painel</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>Clique em <b>"Conectar Arduino (USB)"</b>. Na janelinha do navegador, escolha a porta do Arduino (ex.: "USB-SERIAL CH340 (COM3)" ou "Arduino Uno (COM3)") e clique em <b>Conectar</b>.</div></div>
+  <div class="passo"><div class="chk"></div><div>O status muda para <b>"Arduino conectado (USB)"</b>. Aperte o Botão 1: o card da Baia A soma +1 na hora.</div></div>
+  <div class="caixa atencao"><b class="rotulo">Use "localhost", não o IP</b> Abrindo pelo IP da rede (ex.: <code>http://192.168.0.10:3000</code>) o painel aparece, mas o navegador <b>bloqueia o USB</b> (página "não segura") e o botão de conectar fica desativado. Para conectar o Arduino, use <code>localhost</code> ou o link <code>https</code> do Render.</div>
+
+  <h2>9.2 Opção B — site hospedado no Render</h2>
+  <p><b>Sim, funciona pelo link do Render.</b> Quem lê o Arduino é o <b>navegador</b>, não o servidor. Então o Arduino fica plugado no <b>seu</b> computador, você abre o link do Render no Chrome/Edge desse mesmo computador, clica em "Conectar Arduino (USB)", e o navegador envia cada evento pela internet para o servidor do Render. Qualquer pessoa com o link aberto (inclusive no celular) vê o painel atualizar em tempo real.</p>
+  <figure><svg viewBox="0 0 640 130" width="620">
+    <g font-family="Segoe UI, Arial" font-size="12" text-anchor="middle">
+      <rect x="5" y="25" width="250" height="85" rx="8" fill="#f4f6f8" stroke="#5b636b" stroke-dasharray="5 4"/><text x="130" y="18" fill="#5b636b">o seu computador</text>
+      <rect x="20" y="45" width="90" height="50" rx="6" fill="#eef6ff" stroke="#2563eb"/><text x="65" y="75" font-weight="700">Arduino</text>
+      <rect x="145" y="45" width="95" height="50" rx="6" fill="#fff" stroke="#5b636b"/><text x="192" y="67" font-weight="700">Chrome/Edge</text><text x="192" y="83" fill="#5b636b" font-size="10">link do Render</text>
+      <line x1="110" y1="70" x2="143" y2="70" stroke="#5b636b" stroke-width="2" marker-end="url(#seta)"/><text x="127" y="108" fill="#5b636b" font-size="10">USB</text>
+      <rect x="330" y="40" width="130" height="60" rx="8" fill="#eefaf2" stroke="#1f7a46"/><text x="395" y="66" font-weight="700">Servidor</text><text x="395" y="83" fill="#5b636b">no Render</text>
+      <line x1="240" y1="70" x2="328" y2="70" stroke="#5b636b" stroke-width="2" marker-end="url(#seta)"/><text x="285" y="62" fill="#5b636b" font-size="10">internet</text>
+      <rect x="520" y="40" width="115" height="60" rx="8" fill="#fff7eb" stroke="#a15c00"/><text x="577" y="62" font-weight="700">Outras telas</text><text x="577" y="79" fill="#5b636b">celular, projetor,</text><text x="577" y="93" fill="#5b636b">outro PC</text>
+      <line x1="460" y1="70" x2="518" y2="70" stroke="#5b636b" stroke-width="2" marker-end="url(#seta)"/>
+    </g></svg><figcaption>Figura 16 — Com o Render, o Arduino continua no seu computador; o navegador é a "ponte" até a internet.</figcaption></figure>
+  <h3>Condições para dar certo</h3>
+  <ul>
+    <li>O link precisa abrir em <b>https://</b> (o Render já entrega assim) e no <b>Chrome ou Edge de computador</b>. Celular e Firefox <b>veem</b> o painel, mas não conseguem <b>conectar</b> o Arduino.</li>
+    <li>O computador do Arduino precisa de <b>internet</b> enquanto envia os eventos.</li>
+    <li>O Monitor Serial precisa estar <b>fechado</b>.</li>
+  </ul>
+  <div class="caixa atencao"><b class="rotulo">Cuidados com o plano gratuito do Render</b>
+  <b>1) O site "dorme".</b> Depois de uns 15 minutos sem acessos, o serviço desliga e a primeira abertura demora cerca de 1 minuto. Abra o link <b>antes</b> de começar o teste/apresentação. Se você apertar um botão enquanto o servidor acorda, o evento <b>não se perde</b>: o site guarda numa fila e reenvia sozinho (o status mostra "evento(s) aguardando o servidor").<br>
+  <b>2) Os dados podem zerar.</b> O servidor grava os eventos num arquivo (<code>dados.json</code>). No plano gratuito, o disco do Render é apagado sempre que o serviço reinicia ou dorme — então o histórico pode voltar ao início. Para o teste e a demonstração isso não atrapalha; só não conte com o histórico de dias anteriores no Render. No modo local (Opção A) os dados ficam guardados no seu computador.</div>
+</section>
+
+<!-- ═════════ 10. ROTEIRO DE TESTES ═════════ -->
+<section class="pagina">
+  <h1>10. Roteiro de testes</h1>
+  <p>Faça na ordem e anote. A coluna "Esperado" diz exatamente o que deve acontecer.</p>
+  <table>
+    <tr><th style="width:6%">#</th><th style="width:32%">Ação</th><th style="width:36%">Esperado</th><th>OK? / observação</th></tr>
+    <tr><td>T1</td><td>Ligar o Arduino (ou apertar RESET)</td><td>LEDs piscam 3 vezes; Monitor Serial mostra <code>{"status":"pronto",…}</code></td><td>☐</td></tr>
+    <tr><td>T2</td><td>Apertar Botão 1 uma vez</td><td>LED verde + bipe agudo; uma linha <code>"entrada"</code> da baia A</td><td>☐</td></tr>
+    <tr><td>T3</td><td>Apertar Botão 2 uma vez</td><td>LED vermelho + bipe grave; uma linha <code>"saida"</code> da baia A</td><td>☐</td></tr>
+    <tr><td>T4</td><td>Segurar Botão 1 por 3 s</td><td>Conta <b>uma</b> entrada só</td><td>☐</td></tr>
+    <tr><td>T5</td><td>Apertar Botão 3 três vezes</td><td>Baia vai para B (2 bipes), C (3), D (4)</td><td>☐</td></tr>
+    <tr><td>T6</td><td>Apertar Botão 3 mais uma vez</td><td>Volta para A (1 bipe)</td><td>☐</td></tr>
+    <tr><td>T7</td><td>Fechar o Monitor Serial; no site, "Conectar Arduino (USB)"</td><td>Status "Arduino conectado (USB)"</td><td>☐</td></tr>
+    <tr><td>T8</td><td>Apertar Botão 1 três vezes (baia A)</td><td>Baia A: +3 no total atual e em "entradas hoje"</td><td>☐</td></tr>
+    <tr><td>T9</td><td>Apertar Botão 2 uma vez</td><td>Baia A: total −1; "saídas hoje" +1</td><td>☐</td></tr>
+    <tr><td>T10</td><td>Botão 3 (vai para B) e Botão 1 duas vezes</td><td>Só a Baia B muda (+2)</td><td>☐</td></tr>
+    <tr><td>T11</td><td>Abrir a página Histórico</td><td>Os eventos aparecem com data, hora, baia e tipo; origem "arduino"</td><td>☐</td></tr>
+    <tr><td>T12</td><td>Abrir o site em outra tela (ex.: celular) e apertar Botão 1</td><td>As duas telas atualizam juntas</td><td>☐</td></tr>
+    <tr><td>T13</td><td>Puxar o cabo USB</td><td>Status "Cabo USB desconectado"</td><td>☐</td></tr>
+  </table>
+  <p>Data do teste: ____/____/______ &nbsp;&nbsp; Local ( ) &nbsp; Render ( ) &nbsp;&nbsp; Responsável: ______________________</p>
+  <div class="caixa dica"><b class="rotulo">Saída numa baia vazia</b> Se a baia estiver com 0 animais e você apertar SAÍDA, o evento é gravado no histórico, mas o total continua 0 — o sistema nunca deixa a contagem negativa (regra RN05 do TCC). Não é defeito.</div>
+</section>
+
+<!-- ═════════ 11. PROBLEMAS ═════════ -->
+<section class="pagina">
+  <h1>11. Solução de problemas</h1>
+  <table>
+    <tr><th style="width:27%">Sintoma</th><th style="width:33%">Causa provável</th><th>O que fazer</th></tr>
+    <tr><td>Nenhuma porta COM aparece</td><td>Cabo só de carga, ou falta o driver CH340 (clone)</td><td>Troque o cabo; instale o driver CH340 (parte 7.1); teste outra porta USB do computador.</td></tr>
+    <tr><td>Erro ao carregar: "port busy", "access denied", "não foi possível abrir"</td><td>Outro programa está usando a porta</td><td>Feche o site conectado, o Monitor Serial e outras IDEs (Cursor/VS Code com extensão serial). Tente de novo.</td></tr>
+    <tr><td>Erro "programmer is not responding" / "not in sync"</td><td>Placa ou porta errada no menu; fio nos pinos 0/1</td><td>Confira Ferramentas › Placa = Arduino Uno e a porta; retire jumpers dos pinos 0 e 1.</td></tr>
+    <tr><td>Monitor Serial mostra caracteres estranhos (ÿ⸮…)</td><td>Velocidade errada</td><td>Ajuste para <b>9600 baud</b>.</td></tr>
+    <tr><td>Apertar o botão não faz nada</td><td>Pernas do mesmo par (sempre ligadas ou nunca), jumper na coluna errada, botão mal encaixado</td><td>Use pernas em <b>cantos opostos</b>; confira que o jumper do pino está na mesma coluna de uma perna e o GND na coluna da perna oposta; empurre o botão até o fundo.</td></tr>
+    <tr><td>O botão dispara sozinho ou o Arduino conta sem parar</td><td>Pino ligado direto ao GND (pernas já ligadas por dentro) ou fio solto encostando</td><td>Gire o botão 90° ou troque as pernas usadas (regra da diagonal).</td></tr>
+    <tr><td>Uma aperto conta duas vezes</td><td>Botão com mau contato</td><td>O programa já filtra 30 ms e 250 ms; se continuar, troque o botão por outro.</td></tr>
+    <tr><td>LED não acende, mas o Monitor mostra o evento</td><td>LED invertido, resistor na coluna errada, falta GND</td><td>Vire o LED (perna longa no lado do resistor); siga o caminho pino → resistor → LED → GND.</td></tr>
+    <tr><td>Buzzer mudo</td><td>Pernas na mesma coluna, invertido (ativo) ou sem GND</td><td>Coloque as pernas em colunas diferentes; inverta o buzzer; confira o GND.</td></tr>
+    <tr><td>Botão "Conectar Arduino" desativado no site</td><td>Navegador sem suporte ou página aberta por IP (http)</td><td>Use Chrome/Edge de computador, em <code>http://localhost:3000</code> ou no link <code>https</code> do Render.</td></tr>
+    <tr><td>"Failed to open serial port" no site</td><td>Monitor Serial ou IDE aberta</td><td>Feche a Arduino IDE e clique em conectar de novo.</td></tr>
+    <tr><td>Conectou, Monitor mostra eventos, mas o painel não muda</td><td>Servidor fora do ar (local parado, ou Render dormindo)</td><td>Local: veja se o terminal do <code>npm start</code> está aberto. Render: espere acordar; os eventos da fila são reenviados sozinhos.</td></tr>
+    <tr><td>Arduino reinicia (LEDs piscam 3x) ao conectar no site</td><td>Comportamento normal do Uno ao abrir a porta</td><td>Nada a fazer; espere 2 s antes de apertar os botões.</td></tr>
+    <tr><td>Placa esquenta ou o LED ON apaga ao plugar</td><td>Curto-circuito (5V no GND)</td><td><b>Desplugue já.</b> Procure fio no pino 5V ou ligando trilha + à trilha −.</td></tr>
+  </table>
+</section>
+
+<!-- ═════════ 12. SENSORES ═════════ -->
+<section class="pagina">
+  <h1>12. Quando os sensores chegarem</h1>
+  <p>O programa de teste existe só para esta fase. Com os sensores, volte ao firmware definitivo, que é o descrito no TCC:</p>
+  <div class="passo"><div class="chk"></div><div>Abra <code>hardware\arduino_uno_serial\arduino_uno_serial.ino</code> na Arduino IDE e carregue no Arduino (mesmos passos da parte 7).</div></div>
+  <div class="passo"><div class="chk"></div><div>Siga <code>hardware\README.md</code> para ligar os sensores: cada porteira tem um sensor <b>EXTERNO</b> e um <b>INTERNO</b>. Pinos: Baia A = D2 (externo) e D3 (interno); B = D4/D5; C = D6/D7; D = D8/D9; LED em D13 e buzzer em D11.</div></div>
+
+  <h2>Bônus: testar a lógica de verdade com os mesmos botões</h2>
+  <p>Sem mudar nenhum fio deste guia, você já pode gravar o <b>firmware definitivo</b> e usar os botões 1 e 2 como se fossem os dois sensores da porteira da Baia A (D2 = externo, D3 = interno). Ele só registra quando a sequência imita um animal passando — o "corpo" precisa cobrir os dois sensores ao mesmo tempo:</p>
+  <table>
+    <tr><th>Para simular</th><th>Faça, nesta ordem</th><th>Resultado</th></tr>
+    <tr><td>ENTRADA</td><td>aperte Botão 1 → aperte Botão 2 (sem soltar o 1) → solte o 1 → solte o 2</td><td><code>{"baia":"A","evento":"entrada"}</code></td></tr>
+    <tr><td>SAÍDA</td><td>aperte Botão 2 → aperte Botão 1 (sem soltar o 2) → solte o 2 → solte o 1</td><td><code>{"baia":"A","evento":"saida"}</code></td></tr>
+    <tr><td>Animal que desiste</td><td>aperte 1 → aperte 2 → solte 2 → solte 1</td><td>nada (correto)</td></tr>
+  </table>
+  <p class="pequeno">No firmware definitivo, o LED de sinal é o do D13 (o vermelho deste guia) e o verde do D12 fica apagado; o Botão 3 (D4) passa a ser o "sensor externo da Baia B". Isso é esperado.</p>
+  <div class="caixa dica"><b class="rotulo">Por que isso é útil para a banca</b> Os casos de teste CT01 a CT03 do TCC (prontidão ao ligar, sentido entrada/saída e filtro de acionamentos repetidos) podem ser executados assim, com botões, antes dos sensores — e registrados com data na tabela da parte 10.</div>
+</section>
+
+<!-- ═════════ APÊNDICE ═════════ -->
+<section class="pagina">
+  <h1>Apêndice — resumo para a bancada</h1>
+  <table>
+    <tr><th>Peça</th><th>Pino do Arduino</th><th>Na protoboard</th><th>Volta para</th></tr>
+    <tr><td>Botão 1 — ENTRADA</td><td>D2 (verde)</td><td>j28 · botão e28/e30/f28/f30</td><td>a30 → trilha − de cima</td></tr>
+    <tr><td>Botão 2 — SAÍDA</td><td>D3 (azul)</td><td>j24 · botão e24/e26/f24/f26</td><td>a26 → trilha − de cima</td></tr>
+    <tr><td>Botão 3 — BAIA</td><td>D4 (amarelo)</td><td>j20 · botão e20/e22/f20/f22</td><td>a22 → trilha − de cima</td></tr>
+    <tr><td>LED verde</td><td>D12 (laranja)</td><td>j9 · resistor h9–h12 · LED + g12 / − g13</td><td>j13 → trilha − de baixo</td></tr>
+    <tr><td>LED vermelho</td><td>D13 (cinza)</td><td>j3 · resistor h3–h6 · LED + g6 / − g7</td><td>j7 → trilha − de baixo</td></tr>
+    <tr><td>Buzzer</td><td>D11 (roxo)</td><td>j15 · buzzer + g15 / − g18</td><td>j18 → trilha − de baixo</td></tr>
+    <tr><td>GND</td><td>GND (ao lado do 13)</td><td>trilha − de baixo</td><td>ponte até a trilha − de cima</td></tr>
+  </table>
+  <h2>O que cada botão faz</h2>
+  <table>
+    <tr><th>Botão</th><th>Envia</th><th>Sinal</th></tr>
+    <tr><td>1 (D2)</td><td><code>{"baia":"X","evento":"entrada"}</code></td><td>LED verde + bipe agudo</td></tr>
+    <tr><td>2 (D3)</td><td><code>{"baia":"X","evento":"saida"}</code></td><td>LED vermelho + bipe grave</td></tr>
+    <tr><td>3 (D4)</td><td><code>{"status":"baia","baia":"Y"}</code> (o site ignora)</td><td>1 bipe = A · 2 = B · 3 = C · 4 = D</td></tr>
+  </table>
+  <h2>Ordem do dia do teste</h2>
+  <ol>
+    <li>Montar com o USB desconectado → conferir a etapa 8.</li>
+    <li>Plugar → Arduino IDE → Placa Arduino Uno + Porta COM → Carregar.</li>
+    <li>Monitor Serial a 9600: testar os 3 botões.</li>
+    <li><b>Fechar o Monitor Serial.</b></li>
+    <li>Abrir o site (<code>localhost:3000</code> ou o link do Render) no Chrome/Edge → Painel → Conectar Arduino (USB).</li>
+    <li>Apertar os botões e ver o painel mudar.</li>
+  </ol>
+  <p class="pequeno" style="margin-top:14pt">Pinos, mensagens JSON, velocidade (9600 baud) e filtros (30 ms e 250 ms) conferidos com <code>teste_3_botoes.ino</code>, <code>arduino_uno_serial.ino</code> e <code>frontend/js/arduino-serial.js</code>. Todas as figuras são diagramas; nenhuma é foto.</p>
+</section>
+
+<script>
+/* ─── Desenho da protoboard e do Arduino (SVG gerado) ─── */
+const NS = "http://www.w3.org/2000/svg";
+const P = 18;               // distância entre furos
+const BX = 60, BY = 20;      // canto da protoboard
+const COLS = 30;
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const LETRAS = "abcdefghij";
+// y de cada linha: trilhas de cima (+, −), a–e, canal, f–j, trilhas de baixo (−, +)
+const Y = {
+  "top+": BY + 14, "top-": BY + 14 + P,
+  a: BY + 14 + P * 3, b: BY + 14 + P * 4, c: BY + 14 + P * 5, d: BY + 14 + P * 6, e: BY + 14 + P * 7,
+  f: BY + 14 + P * 9, g: BY + 14 + P * 10, h: BY + 14 + P * 11, i: BY + 14 + P * 12, j: BY + 14 + P * 13,
+  "bot-": BY + 14 + P * 15, "bot+": BY + 14 + P * 16,
+};
+const X = (col) => BX + 24 + (col - 1) * P;
+const H = (ref) => { const m = ref.match(/^([a-j])(\d+)$/); return { x: X(+m[2]), y: Y[m[1]] }; };
+const BOARD_W = 24 * 2 + (COLS - 1) * P, BOARD_H = 14 * 2 + P * 16;
+
+// Arduino: fileira de cima, USB à esquerda (ordem real da placa)
+const UNO = { x: 40, y: 370, w: 580, h: 90 };
+const HEADER = ["AREF", "GND", "13", "12", "11", "10", "9", "8", "", "7", "6", "5", "4", "3", "2", "1", "0"];
+function pinoUno(nome) {
+  const i = HEADER.indexOf(nome);
+  return { x: UNO.x + 150 + i * 24, y: UNO.y + 14 };
+}
+
+function desenharProtoboard(svg, realce) {
+  el("rect", { x: BX, y: BY, width: BOARD_W, height: BOARD_H, rx: 8, fill: "#f7f7f4", stroke: "#c9c9c0" }, svg);
+  // canal do meio
+  el("rect", { x: BX + 6, y: Y.e + P * 0.55, width: BOARD_W - 12, height: P * 0.9, fill: "#e6e6df" }, svg);
+  // linhas das trilhas
+  for (const [k, cor] of [["top+", "#dc2626"], ["top-", "#2563eb"], ["bot-", "#2563eb"], ["bot+", "#dc2626"]]) {
+    const yy = k.endsWith("+") ? (k.startsWith("top") ? Y[k] - 9 : Y[k] + 9) : (k.startsWith("top") ? Y[k] + 9 : Y[k] - 9);
+    el("line", { x1: BX + 12, y1: yy, x2: BX + BOARD_W - 12, y2: yy, stroke: cor, "stroke-width": 1.5 }, svg);
+    el("text", { x: BX - 6, y: Y[k] + 4, "font-size": 12, "text-anchor": "end", fill: cor, "font-weight": 700 }, svg, k.endsWith("+") ? "+" : "−");
+  }
+  if (realce) {
+    // destaca grupos ligados: coluna 5 (a–e), coluna 5 (f–j), trilha − de cima
+    el("rect", { x: X(5) - 7, y: Y.a - 7, width: 14, height: Y.e - Y.a + 14, rx: 6, fill: "#fde68a", stroke: "#d97706" }, svg);
+    el("rect", { x: X(5) - 7, y: Y.f - 7, width: 14, height: Y.j - Y.f + 14, rx: 6, fill: "#bbf7d0", stroke: "#16a34a" }, svg);
+    el("rect", { x: X(1) - 7, y: Y["top-"] - 7, width: X(COLS) - X(1) + 14, height: 14, rx: 6, fill: "#bfdbfe", stroke: "#2563eb" }, svg);
+    el("rect", { x: X(12) - 7, y: Y.a - 7, width: 14, height: Y.e - Y.a + 14, rx: 6, fill: "#fde68a", stroke: "#d97706" }, svg);
+  }
+  // furos
+  for (let c = 1; c <= COLS; c++) {
+    for (const L of LETRAS) el("rect", { x: X(c) - 3, y: Y[L] - 3, width: 6, height: 6, rx: 1, fill: "#55554f" }, svg);
+    for (const k of ["top+", "top-", "bot-", "bot+"]) if ((c - 1) % 6 !== 5) el("rect", { x: X(c) - 3, y: Y[k] - 3, width: 6, height: 6, rx: 1, fill: "#55554f" }, svg);
+    if (c === 1 || c % 5 === 0) {
+      el("text", { x: X(c), y: Y.a - 9, "font-size": 9, "text-anchor": "middle", fill: "#777" }, svg, c);
+      el("text", { x: X(c), y: Y.j + 15, "font-size": 9, "text-anchor": "middle", fill: "#777" }, svg, c);
+    }
+  }
+  for (const L of LETRAS) el("text", { x: BX + 10, y: Y[L] + 3, "font-size": 9, "text-anchor": "middle", fill: "#777" }, svg, L);
+}
+
+function desenharUno(svg) {
+  el("rect", { x: UNO.x, y: UNO.y, width: UNO.w, height: UNO.h, rx: 8, fill: "#0f6e8c", stroke: "#0a4f66" }, svg);
+  el("rect", { x: UNO.x - 14, y: UNO.y + 22, width: 40, height: 34, rx: 3, fill: "#c0c4c8", stroke: "#7b8187" }, svg);
+  el("text", { x: UNO.x + 6, y: UNO.y + 72, "font-size": 9, fill: "#dff3fa" }, svg, "USB");
+  el("text", { x: UNO.x + 300, y: UNO.y + 66, "font-size": 15, "font-weight": 700, fill: "#fff", "text-anchor": "middle" }, svg, "ARDUINO UNO");
+  el("rect", { x: UNO.x + 138, y: UNO.y + 5, width: HEADER.length * 24, height: 18, rx: 2, fill: "#1b1b1b" }, svg);
+  HEADER.forEach((n, i) => {
+    if (!n) return;
+    const p = pinoUno(n);
+    el("rect", { x: p.x - 4, y: p.y - 4, width: 8, height: 8, fill: "#888" }, svg);
+    const usado = ["GND", "13", "12", "11", "4", "3", "2"].includes(n);
+    el("text", { x: p.x, y: UNO.y + 38, "font-size": 10, "text-anchor": "middle", fill: usado ? "#fff" : "#9fd0e0", "font-weight": usado ? 700 : 400 }, svg, n);
+  });
+  el("text", { x: UNO.x + 108, y: UNO.y + 66, "font-size": 9, fill: "#dff3fa", "text-anchor": "middle" }, svg, "LED L (=13)");
+  el("rect", { x: UNO.x + 102, y: UNO.y + 46, width: 10, height: 6, fill: "#fbbf24" }, svg);
+  el("text", { x: UNO.x + 300, y: UNO.y + 84, "font-size": 9, fill: "#dff3fa", "text-anchor": "middle" }, svg, "(fileira de baixo: IOREF · RESET · 3.3V · 5V · GND · GND · VIN — não usar)");
+}
+
+// Fio (jumper) entre dois pontos, com curva suave
+function fio(svg, a, b, cor, destaque) {
+  const meioY = Math.min(a.y, b.y) - 0;
+  const d = `M${a.x},${a.y} C${a.x},${(a.y + b.y) / 2} ${b.x},${(a.y + b.y) / 2} ${b.x},${b.y}`;
+  if (destaque) el("path", { d, stroke: "#ec4899", "stroke-width": 9, fill: "none", "stroke-linecap": "round", opacity: .55 }, svg);
+  el("path", { d, stroke: "rgba(0,0,0,.45)", "stroke-width": 5, fill: "none", "stroke-linecap": "round" }, svg);
+  el("path", { d, stroke: cor, "stroke-width": 3.4, fill: "none", "stroke-linecap": "round" }, svg);
+  for (const p of [a, b]) el("circle", { cx: p.x, cy: p.y, r: 3.2, fill: cor, stroke: "#000", "stroke-width": .8 }, svg);
+}
+function fioReto(svg, a, b, cor, destaque) {
+  const d = `M${a.x},${a.y} L${b.x},${b.y}`;
+  if (destaque) el("path", { d, stroke: "#ec4899", "stroke-width": 9, fill: "none", "stroke-linecap": "round", opacity: .55 }, svg);
+  el("path", { d, stroke: "rgba(0,0,0,.45)", "stroke-width": 5, fill: "none", "stroke-linecap": "round" }, svg);
+  el("path", { d, stroke: cor, "stroke-width": 3.4, fill: "none", "stroke-linecap": "round" }, svg);
+  for (const p of [a, b]) el("circle", { cx: p.x, cy: p.y, r: 3.2, fill: cor, stroke: "#000", "stroke-width": .8 }, svg);
+}
+const R = (col, trilha) => ({ x: X(col), y: Y[trilha] });
+
+function botao(svg, c, rotulo, destaque) {
+  // pernas em e c, e c+2, f c, f c+2
+  const x1 = X(c) - 6, x2 = X(c + 2) + 6, y1 = Y.e - 6, y2 = Y.f + 6;
+  if (destaque) el("rect", { x: x1 - 5, y: y1 - 5, width: x2 - x1 + 10, height: y2 - y1 + 10, rx: 7, fill: "none", stroke: "#ec4899", "stroke-width": 3 }, svg);
+  el("rect", { x: x1, y: y1, width: x2 - x1, height: y2 - y1, rx: 4, fill: "#3a3f45" }, svg);
+  el("circle", { cx: (x1 + x2) / 2, cy: (y1 + y2) / 2, r: 11, fill: "#1f2226", stroke: "#7b8187", "stroke-width": 2 }, svg);
+  for (const p of [H("e" + c), H("e" + (c + 2)), H("f" + c), H("f" + (c + 2))]) el("rect", { x: p.x - 3, y: p.y - 3, width: 6, height: 6, fill: "#c9ced3" }, svg);
+  el("text", { x: (x1 + x2) / 2, y: Y.h + 4, "font-size": 10, "text-anchor": "middle", "font-weight": 700, fill: "#1d2125", class: "halo" }, svg, rotulo);
+}
+function resistor(svg, a, b, destaque) {
+  const pa = H(a), pb = H(b);
+  if (destaque) el("rect", { x: pa.x - 8, y: pa.y - 10, width: pb.x - pa.x + 16, height: 20, rx: 6, fill: "none", stroke: "#ec4899", "stroke-width": 3 }, svg);
+  el("line", { x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, stroke: "#8a8f96", "stroke-width": 2.5 }, svg);
+  const mx = (pa.x + pb.x) / 2;
+  el("rect", { x: mx - 17, y: pa.y - 6, width: 34, height: 12, rx: 5, fill: "#e8d3a9", stroke: "#a88a54" }, svg);
+  [-10, -4, 2].forEach((dx, i) => el("rect", { x: mx + dx, y: pa.y - 6, width: 3.5, height: 12, fill: i < 2 ? "#dc2626" : "#7c4a1e" }, svg));
+  el("rect", { x: mx + 10, y: pa.y - 6, width: 3, height: 12, fill: "#c8a227" }, svg);
+}
+function led(svg, mais, menos, cor, destaque) {
+  const a = H(mais), k = H(menos);
+  const cx = (a.x + k.x) / 2, cy = a.y - 13;
+  if (destaque) el("circle", { cx, cy: cy + 4, r: 17, fill: "none", stroke: "#ec4899", "stroke-width": 3 }, svg);
+  el("line", { x1: a.x, y1: a.y, x2: cx - 3, y2: cy, stroke: "#8a8f96", "stroke-width": 2.2 }, svg);
+  el("line", { x1: k.x, y1: k.y, x2: cx + 3, y2: cy, stroke: "#8a8f96", "stroke-width": 2.2 }, svg);
+  el("circle", { cx, cy, r: 8.5, fill: cor, stroke: "rgba(0,0,0,.4)" }, svg);
+  el("text", { x: a.x - 2, y: a.y + 13, "font-size": 9, "text-anchor": "middle", "font-weight": 700 }, svg, "+");
+}
+function buzzer(svg, mais, menos, destaque) {
+  const a = H(mais), k = H(menos);
+  const cx = (a.x + k.x) / 2;
+  if (destaque) el("circle", { cx, cy: a.y, r: 27, fill: "none", stroke: "#ec4899", "stroke-width": 3 }, svg);
+  el("circle", { cx, cy: a.y, r: 22, fill: "#1b1b1b" }, svg);
+  el("circle", { cx, cy: a.y, r: 4, fill: "#444" }, svg);
+  el("text", { x: cx - 13, y: a.y - 8, "font-size": 11, fill: "#fff", "font-weight": 700 }, svg, "+");
+  for (const p of [a, k]) el("rect", { x: p.x - 3, y: p.y - 3, width: 6, height: 6, fill: "#c9ced3" }, svg);
+}
+
+const COR = { gnd: "#222", d2: "#1f9d55", d3: "#2563eb", d4: "#d4a106", d11: "#7c3aed", d12: "#ea7a12", d13: "#8a8f96" };
+
+const ETAPAS = [
+  null,
+  (s, d) => { // 1: GND
+    fio(s, pinoUno("GND"), R(1, "bot-"), COR.gnd, d);
+    const xa = BX - 18;
+    const p1 = { x: X(1), y: Y["bot-"] }, p2 = { x: X(1), y: Y["top-"] };
+    const dd = `M${X(2)},${Y["bot-"]} C${xa},${Y["bot-"]} ${xa},${Y["top-"]} ${X(2)},${Y["top-"]}`;
+    if (d) el("path", { d: dd, stroke: "#ec4899", "stroke-width": 9, fill: "none", opacity: .55 }, s);
+    el("path", { d: dd, stroke: "rgba(0,0,0,.45)", "stroke-width": 5, fill: "none" }, s);
+    el("path", { d: dd, stroke: COR.gnd, "stroke-width": 3.4, fill: "none" }, s);
+    for (const p of [{ x: X(2), y: Y["bot-"] }, { x: X(2), y: Y["top-"] }]) el("circle", { cx: p.x, cy: p.y, r: 3.2, fill: COR.gnd }, s);
+  },
+  (s, d) => { botao(s, 28, "ENTRADA", d); fio(s, pinoUno("2"), H("j28"), COR.d2, d); fioReto(s, H("a30"), R(29, "top-"), COR.gnd, d); },
+  (s, d) => { botao(s, 24, "SAÍDA", d); fio(s, pinoUno("3"), H("j24"), COR.d3, d); fioReto(s, H("a26"), R(26, "top-"), COR.gnd, d); },
+  (s, d) => { botao(s, 20, "BAIA", d); fio(s, pinoUno("4"), H("j20"), COR.d4, d); fioReto(s, H("a22"), R(22, "top-"), COR.gnd, d); },
+  (s, d) => { fio(s, pinoUno("13"), H("j3"), COR.d13, d); resistor(s, "h3", "h6", d); led(s, "g6", "g7", "#ef4444", d); fioReto(s, H("j7"), R(7, "bot-"), COR.gnd, d); },
+  (s, d) => { fio(s, pinoUno("12"), H("j9"), COR.d12, d); resistor(s, "h9", "h12", d); led(s, "g12", "g13", "#22c55e", d); fioReto(s, H("j13"), R(13, "bot-"), COR.gnd, d); },
+  (s, d) => { fio(s, pinoUno("11"), H("j15"), COR.d11, d); buzzer(s, "g15", "g18", d); fioReto(s, H("j18"), R(17, "bot-"), COR.gnd, d); },
+];
+
+document.querySelectorAll("svg.placa").forEach((svg) => {
+  const ate = Math.min(+svg.dataset.ate, ETAPAS.length - 1);
+  desenharProtoboard(svg, false);
+  desenharUno(svg);
+  // componentes primeiro, fios por cima ficam na ordem das etapas
+  for (let i = 1; i <= ate; i++) ETAPAS[i](svg, i === ate && ate < 99 && +svg.dataset.ate !== 99);
+});
+
+// Figura 2: protoboard sem nada, com os grupos destacados
+(function () {
+  const svg = document.getElementById("fig-proto");
+  svg.setAttribute("viewBox", `0 0 640 ${BY + BOARD_H + 20}`);
+  desenharProtoboard(svg, true);
+  const t = (x, y, s, cor) => el("text", { x, y, "font-size": 12, fill: cor || "#1d2125", "font-weight": 700, class: "halo" }, svg, s);
+  t(X(5) + 12, Y.c + 4, "← a5…e5 ligados", "#b45309");
+  t(X(5) + 12, Y.h + 4, "← f5…j5 ligados (separados de cima)", "#15803d");
+  t(X(12) + 12, Y.c + 4, "← outro grupo", "#b45309");
+})();
+
+// Figura 6: só o Arduino
+(function () {
+  const svg = document.getElementById("fig-uno");
+  const g = el("g", { transform: `translate(0, ${-UNO.y + 40})` }, svg);
+  desenharUno(g);
+  const marcar = ["GND", "13", "12", "11", "4", "3", "2"];
+  marcar.forEach((n) => { const p = pinoUno(n); el("circle", { cx: p.x, cy: p.y, r: 9, fill: "none", stroke: "#ec4899", "stroke-width": 2.5 }, g); });
+  el("text", { x: 320, y: 20, "font-size": 12, "text-anchor": "middle", fill: "#5b636b" }, svg, "fileira de cima (pinos digitais) — vista com o USB à esquerda");
+  el("text", { x: 320, y: 165, "font-size": 11, "text-anchor": "middle", fill: "#5b636b" }, svg, "Em placas compatíveis a posição dos componentes muda, mas os nomes impressos ao lado dos pinos são os mesmos.");
+})();
+</script>
+</body>
+</html>
